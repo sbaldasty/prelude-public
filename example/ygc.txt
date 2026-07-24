@@ -112,6 +112,9 @@ mkwv(x) {
 
 cmdfunctions:
 
+OT2(x:string, c:string, b:string, i1:cid, i2:cid)
+postcondition: ( m[x]@i1 == mux(s[c]@i1, r[b]@i2, not(r[b])@i2) )
+
 andgate(z : string, x : string, y : string) {
   let tables = andtables(z,x,y) in
   m[z++"tt_r1"]@1 := tables.tt.v1@2; 
@@ -166,8 +169,8 @@ garbler_ingate(x : string) {
 }
 
 eval_ingate(x : string) {
-  m[x++"t"]@1 := OT(s[x]@1, r[x++"t"], not(r[x++"t"]))@2;
-  m[x++"p"]@1 := OT(s[x]@1, r[x++"p"], not(r[x++"p"]))@2      
+  OT2(x++"t", x, x++"t", 1, 2);
+  OT2(x++"p", x, x++"p", 1, 2)
 }
 
 main(){

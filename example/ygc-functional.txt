@@ -52,10 +52,13 @@ evalgate(xwv,ywv,tables) {
 
 cmdfunctions:
 
+OT2(x:string, c:string, b:string, i1:cid, i2:cid)
+postcondition: ( m[x]@i1 == mux(s[c]@i1, r[b]@i2, not(r[b])@i2) )
+
 main(){
 
-  m["xt"]@1 := OT(s["x"]@1, r["xt"], not(r["xt"]))@1;
-  m["xp"]@1 := OT(s["x"]@1, r["xp"], not(r["xp"]))@1;
+  OT2("xt", "x", "xt", 1, 1);
+  OT2("xp", "x", "xp", 1, 1);
   m["yt"]@1 := mux(s["y"], r["yt"], not(r["yt"]))@1;
   m["yp"]@1 := mux(s["y"], r["yp"], not(r["yp"]))@1;
   
