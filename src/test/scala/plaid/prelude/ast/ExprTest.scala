@@ -86,6 +86,23 @@ class ExprTest {
     val e = Loader.expression("f(1)")
     assertEquals(Loader.expression("out@1"), e.expand(List(f)))
 
+  /** Field selection expands through record-valued function results. */
+  @Test
+  def expandFieldSelectionThroughFunctionCall(): Unit =
+    val f = Loader.exprFunc("f() { { a = 1; b = 2 } }")
+    val e = Loader.expression("let x = f() in x.a")
+    assertEquals(Num(1), e.expand(List(f)))
+
+  /** Field selection on a function's own parameter is deferred until the
+   *  function is called with a record argument, rather than failing during
+   *  the function's standalone expansion. */
+  @Test
+  def deferFieldSelectionOnUnresolvedParameter(): Unit =
+    val g = Loader.exprFunc("g(p) { p.a }").expand(Nil)
+    val f = Loader.exprFunc("f() { { a = 1; b = 2 } }")
+    val e = Loader.expression("g(f())")
+    assertEquals(Num(1), e.expand(List(f, g)))
+
   /** Variable substitution affects values in record expressions. */
   @Test
   def expandRecordValue(): Unit =

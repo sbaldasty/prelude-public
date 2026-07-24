@@ -52,8 +52,9 @@ sealed trait Expr extends Node {
       val actualParms = parms.map(_.expand(ctx, bindings))
       Some(f.body.expand(ctx, Map.from(formalParms.zip(actualParms))))
     case FieldSelectExpr(e, l) =>
-      val field = e.expand(ctx, bindings).asInstanceOf[FieldExpr]
-      Some(field.elements.getOrElse(l, throw Exception(s"Cannot find field $l")))
+      e.expand(ctx, bindings) match
+        case field: FieldExpr => Some(field.elements.getOrElse(l, throw Exception(s"Cannot find field $l")))
+        case other => Some(FieldSelectExpr(other, l))
     case other => None
   }
 
