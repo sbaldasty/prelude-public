@@ -14,7 +14,7 @@ extension (trg: Cmd)
       PrePost(EqualConstraint(a, b), TrueConstraint())
     case AssignCmd(e1, e2) => PrePost(
       pre = TrueConstraint(),
-      post = EqualConstraint(e1, e2))
+      post = EqualConstraint(e1.indexParties(), e2.indexParties()))
     case CallCmd(id, parms) =>
       val contract = contracts.lookup(id)
       val formalParms = contract.f.typedVariables.map(_.y)
