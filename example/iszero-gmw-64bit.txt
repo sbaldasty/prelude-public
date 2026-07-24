@@ -1,3 +1,5 @@
+// Performs 64-bit a zero-check in the spirit of the Bristol Fashion circuits.
+
 exprfunctions:
 
 not(x){ x + 1 }

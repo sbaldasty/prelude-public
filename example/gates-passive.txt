@@ -1,3 +1,7 @@
+// Models passive 2-party gate evaluation over secret shares by computing
+// (x + y) + (i * j) using Beaver-triple multiplication. It opens the output
+// and checks it matches the ideal functionality.
+
 exprfunctions:
 
 SHARED(x) { (m[x++"s"]@1 + m[x++"s"]@2) }

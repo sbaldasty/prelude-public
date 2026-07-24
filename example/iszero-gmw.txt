@@ -1,3 +1,9 @@
+// 64-bit GMW-style is-zero circuit written with a functional OR spec. It
+// negates each input bit, AND-reduces to an is-zero wire, opens the output,
+// and states correctness by equating the output with a nested OR over
+// reconstructed bits. Runtime is quite long, perhaps not realistically
+// testable.
+
 exprfunctions:
 
 not(x){ x + 1 }

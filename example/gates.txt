@@ -1,3 +1,7 @@
+// Models 2-party gate evaluation with BDOZ-style MAC checks.
+// It evaluates z = x + y and k = i * j over MACed shares, opens both values,
+// and asserts opened results match the reconstructed shared arithmetic.
+
 exprfunctions:
 
 SHARED(x) { (m[x++"s"]@1 + m[x++"s"]@2) }

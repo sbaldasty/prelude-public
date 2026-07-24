@@ -1,3 +1,7 @@
+// Models a 64-bit GMW is-zero circuit with an OR/IFF-style postcondition.
+// The circuit negates each input bit, AND-reduces them to compute an is-zero bit,
+// opens that bit as out@1, and specifies correctness as an equivalence over input bits.
+
 exprfunctions:
 
 not(x){ x + 1 }

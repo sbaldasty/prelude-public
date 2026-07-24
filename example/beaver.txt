@@ -1,25 +1,23 @@
-exprfunctions:
-
 cmdfunctions:
 
-_open(x,i1,i2){
+_open(x:string, i1:cid, i2:cid){
     m[x++"exts"]@i1 := m[x++"s"]@i2;
     m[x]@i1 := (m[x++"exts"] + m[x++"s"])@i1
 }
 
-open(x) { _open(x,1,2); _open(x,2,1) }
+open(x:string) { _open(x,1,2); _open(x,2,1) }
 
-_sum(z, x, y, i){
+_sum(z:string, x:string, y:string, i:cid){
     m[z++"s"]@i := (m[x++"s"] + m[y++"s"])@i
 }
 
-sum(z,x,y){ _sum(z,x,y,1); _sum(z,x,y,2) }
+sum(z:string,x:string,y:string){ _sum(z,x,y,1); _sum(z,x,y,2) }
 
-_mult(z, x, y, i) {
+_mult(z:string, x:string, y:string, i:cid) {
     m[z++"s"]@i := (m[z++"d"] * m[y++"s"] + -m[z++"e"] * m[z++"as"] + m[z++"cs"])@i
 }
 
-mult(z,x,y) {
+mult(z:string, x:string, y:string) {
     sum(z++"d", x, z++"a");
     open(z++"d");
     sum(z++"e", y, z++"b");
@@ -27,19 +25,19 @@ mult(z,x,y) {
     _mult(z,x,y,1); _mult(z,x,y,2)
 }
 
+precondition: (
+m["kc"]@3 == m["ka"]@3 * m["kb"]@3 AND
+m["kas"]@1 + m["kas"]@2 == m["ka"]@3 AND
+m["kbs"]@1 + m["kbs"]@2 == m["kb"]@3 AND
+m["kcs"]@1 + m["kcs"]@2 == m["kc"]@3 
+)
 main(){
     sum("z","x","y");
     open("z");
     
-    m["kc"]@2 := (m["ka"] * m["kb"])@2;
-    m["kas"]@1 := (m["ka"] + -m["kas"])@2;
-    m["kbs"]@1 := (m["kb"] + -m["kbs"])@2;
-    m["kcs"]@1 := (m["kc"] + -m["kcs"])@2;
-
     mult("k","i","j");
     open("k")
 }
-
 postcondition: (
 m["z"]@1 == ((m["xs"]@1 + m["xs"]@2) + (m["ys"]@1 + m["ys"]@2)) AND
 m["k"]@1 == ((m["is"]@1 + m["is"]@2) * (m["js"]@1 + m["js"]@2))

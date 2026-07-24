@@ -1,3 +1,6 @@
+// Models an AND gate in GMW using 4-way oblivious transfer. Proves that the
+// reconstructed output is equal to the product of the recustructed inputs.
+
 exprfunctions:
 
 not(x){ x + 1 }
@@ -31,18 +34,6 @@ andgmw(z:string, x:string, y:string) {
   m[z]@1 := r[z]@1
 }
 postcondition: ( RECON(z) == RECON(x) * RECON(y) )
-
-notgmw(z:string, x:string) {
-  m[z]@1 := m[x]@1;
-  m[z]@2 := not(m[x])@2
-}
-postcondition: ( RECON(z) == not(RECON(x)) )
-
-xorgmw(z:string, x:string, y:string) {
-  m[z]@1 := (m[x] + m[y])@1;
-  m[z]@2 := (m[x] + m[y])@2
-}
-postcondition: ( RECON(z) == RECON(x) + RECON(y) )
 
 main(){ andgmw("g1","x","y") }
 postcondition: ( RECON("g1") == RECON("x") * RECON("y"))

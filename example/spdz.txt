@@ -1,3 +1,8 @@
+// Models SPDZ 2-party arithmetic over authenticated secret shares by computing
+// (x + y) + (i * j) using Beaver-triple multiplication, opens the result with
+// MAC checks, and verifies the opened value matches the ideal shared
+// expression.
+
 exprfunctions:
 
 SHARED(x) { (m[x++"s"]@1 + m[x++"s"]@2) }
